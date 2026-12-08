@@ -59,15 +59,6 @@ milestone1/
    - Refresh the browser page
    - Your transactions should still be there (stored in localStorage)
 
-## Screenshots
-
-*(Add screenshots of your running application here)*
-
-- Dashboard with summary cards
-- Add transaction form
-- Transaction history table
-- Dark mode view
-- Mobile responsive view
 
 ## AI Assistance Disclosure
 
