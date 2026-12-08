@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Income & Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2><i class="fas fa-wallet"></i> FinTrack</h2>
+      <button class="close-sidebar" id="closeSidebar"><i class="fas fa-times"></i></button>
+    </div>
+    <ul class="sidebar-menu">
+      <li><a href="#" class="nav-link active" data-section="dashboard"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+      <li><a href="#" class="nav-link" data-section="add-transaction"><i class="fas fa-plus-circle"></i> Add Transaction</a></li>
+      <li><a href="#" class="nav-link" data-section="history"><i class="fas fa-history"></i> History</a></li>
+      <li><a href="#" class="nav-link" data-section="settings"><i class="fas fa-cog"></i> Settings</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <button id="themeToggle" class="theme-btn">
+        <i class="fas fa-moon"></i> <span>Dark Mode</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <main class="main-content">
+    <header class="top-header">
+      <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+      <h1 id="pageTitle">Income & Expense Tracker</h1>
+      <div class="user-profile"><i class="fas fa-user-circle"></i></div>
+    </header>
+
+    <!-- Dashboard Section -->
+    <div id="dashboard-section" class="page-section active">
+      <section class="summary-section">
+      <div class="summary-cards">
+        <div class="card income-card">
+          <div class="card-header">
+            <span class="card-title">Total Income</span>
+            <span class="card-icon"><i class="fas fa-arrow-trend-up"></i></span>
+          </div>
+          <div class="card-body">
+            <span class="currency">$</span>
+            <span id="totalIncome" class="card-amount">0.00</span>
+          </div>
+          <div class="card-footer"><small>All money coming in</small></div>
+        </div>
+
+        <div class="card expense-card">
+          <div class="card-header">
+            <span class="card-title">Total Expenses</span>
+            <span class="card-icon"><i class="fas fa-arrow-trend-down"></i></span>
+          </div>
+          <div class="card-body">
+            <span class="currency">$</span>
+            <span id="totalExpenses" class="card-amount">0.00</span>
+          </div>
+          <div class="card-footer"><small>All money going out</small></div>
+        </div>
+
+        <div class="card balance-card">
+          <div class="card-header">
+            <span class="card-title">Current Balance</span>
+            <span class="card-icon"><i class="fas fa-wallet"></i></span>
+          </div>
+          <div class="card-body">
+            <span class="currency">$</span>
+            <span id="currentBalance" class="card-amount">0.00</span>
+          </div>
+          <div class="card-footer"><small>Income minus expenses</small></div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- Add Transaction Section -->
+    <div id="add-transaction-section" class="page-section">
+      <section class="add-transaction-section">
+      <div class="form-container">
+        <h3><i class="fas fa-plus-circle"></i> Add New Transaction</h3>
+        <form id="transactionForm">
+          <div class="form-group">
+            <label for="description">Description <span class="required">*</span></label>
+            <input type="text" id="description" placeholder="e.g. Salary, Groceries" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="amount">Amount <span class="required">*</span></label>
+              <input type="number" id="amount" placeholder="0.00" min="0" step="0.01" required />
+            </div>
+
+            <div class="form-group">
+              <label for="type">Type <span class="required">*</span></label>
+              <select id="type" required>
+                <option value="">Select Type</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category">
+                <option value="general">General</option>
+                <option value="food">Food & Dining</option>
+                <option value="transport">Transportation</option>
+                <option value="utilities">Utilities</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="shopping">Shopping</option>
+                <option value="salary">Salary</option>
+                <option value="freelance">Freelance</option>
+                <option value="investment">Investment</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="date">Date <span class="required">*</span></label>
+              <input type="date" id="date" required />
+            </div>
+          </div>
+
+          <div id="formMessage" class="form-message"></div>
+
+          <button type="submit" class="btn-add">
+            <i class="fas fa-plus"></i> Add Transaction
+          </button>
+        </form>
+      </div>
+      </section>
+    </div>
+
+    <!-- History Section -->
+    <div id="history-section" class="page-section">
+      <section class="filter-section">
+      <div class="filter-container">
+        <span class="filter-label">Filter: </span>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="income">Income</button>
+          <button class="filter-btn" data-filter="expense">Expense</button>
+        </div>
+        <button id="exportBtn" class="btn-export">
+          <i class="fas fa-download"></i> Export CSV
+        </button>
+      </div>
+    </section>
+
+    <section class="transaction-section">
+      <div class="table-container">
+        <h3><i class="fas fa-list"></i> Transaction History</h3>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon"><i class="fas fa-inbox"></i></div>
+          <p>No transactions yet</p>
+          <p>Add your first transaction to get started!</p>
+        </div>
+
+        <table id="transactionsTable" class="transactions-table">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="transactionList"></tbody>
+        </table>
+      </div>
+      </section>
+    </div>
+
+    <!-- Settings Section -->
+    <div id="settings-section" class="page-section">
+      <section class="settings-section">
+        <div class="form-container">
+          <h3><i class="fas fa-cog"></i> Settings</h3>
+
+          <div class="form-group">
+            <label>Theme</label>
+            <button id="themeToggleSettings" class="theme-btn settings-theme-btn">
+              <i class="fas fa-moon"></i> <span>Toggle Dark/Light Mode</span>
+            </button>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--text-light);">
+              Your theme preference is saved automatically.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label>Data Management</label>
+            <button id="exportBtnSettings" class="btn-export settings-export-btn">
+              <i class="fas fa-download"></i> Export Transactions to CSV
+            </button>
+            <button id="clearDataBtn" class="btn-delete settings-clear-btn">
+              <i class="fas fa-trash"></i> Clear All Data
+            </button>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--text-light);">
+              Export downloads your data. Clear removes all transactions from storage.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label>About</label>
+            <p style="font-size: 0.9rem; color: var(--text-light);">
+              Income &amp; Expense Tracker<br>
+              Built with HTML5, CSS3 &amp; Vanilla JavaScript<br>
+              College Milestone Project 1
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
